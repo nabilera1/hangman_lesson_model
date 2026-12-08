@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소통 게시판 | 행맨으로 배우는 알고리즘과 프로그래밍</title>
+<meta name="description" content="화분 키우기 행맨 게임으로 배우는 고등학교 정보 알고리즘과 프로그래밍 – 수업 모형 연수 자료, 브라우저 코드 실행, 퀴즈">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body data-root="../" data-page="board">
+<main class="wrap">
+<p class="kicker">소통 게시판</p>
+<h1>실시간으로 함께 나누기</h1>
+<p class="lead">연수 중 질문, 우리 학교 적용 계획, 채점 협의 의견을 퀴즈앤 보드에 올려 실시간으로 함께 봅니다. 로그인 없이 익명으로도 쓸 수 있습니다.</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>참여 방법</h3>
+    <ol class="steps">
+      <li>아래 [게시판 새 창으로 열기]를 누르거나 QR 코드를 휴대폰으로 찍습니다.</li>
+      <li>또는 퀴즈앤(quizn.show)에서 PIN 번호를 입력합니다.</li>
+      <li>[+] 버튼으로 글을 쓰고 올리면 모두의 화면에 바로 나타납니다.</li>
+    </ol>
+    <div class="btns"><a class="btn" id="board-open" target="_blank" rel="noopener">게시판 새 창으로 열기</a></div>
+  </div>
+  <div class="card" style="text-align:center">
+    <div class="stat-label">PIN 번호</div>
+    <div class="pin" id="board-pin"></div>
+    <img class="qr" src="assets/board-qr.svg" alt="소통 게시판으로 들어가는 QR 코드">
+  </div>
+</div>
+
+<h2>이런 글을 올려 주세요</h2>
+<div class="table-wrap"><table>
+<tr><th>시간</th><th>주제</th><th>예시</th></tr>
+<tr><td>여는 활동</td><td>게임이 진행되는 동안 컴퓨터가 기억해야 하는 것은?</td><td>비밀 단어, 맞힌 글자, 틀린 글자, 남은 기회</td></tr>
+<tr><td>본시 시연</td><td>막힌 곳, 궁금한 점</td><td>for 글자 in 비밀단어 에서 end=' ' 는 왜 쓰나요?</td></tr>
+<tr><td>채점 협의</td><td>판단이 갈린 평가 요소와 근거</td><td>중 수준의 기록표 하나는 '목적에 맞게 선택'으로 볼 수 있다. 이유는 …</td></tr>
+<tr><td>정리</td><td>우리 학교 적용 계획 한 줄</td><td>2학년 2학기, 5~7차시만 숫자 야구로 바꾸어 적용</td></tr>
+</table></div>
+<div class="note">개인정보(학번, 이름, 연락처)는 올리지 않습니다. 수업에서 학생과 쓸 때는 보드 설정에서 게시물 승인 기능을 켜 두면 좋습니다.</div>
+
+<h2>게시판 미리 보기</h2>
+<p>퀴즈앤 설정에 따라 아래 화면에 보드가 보이지 않을 수 있습니다. 그럴 때는 [게시판 새 창으로 열기]를 이용하세요.</p>
+<iframe class="board-frame" id="board-frame" title="퀴즈앤 소통 게시판" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var c = window.HM_CONFIG;
+  document.getElementById('board-open').href = c.boardUrl;
+  document.getElementById('board-pin').textContent = c.boardPin;
+  document.getElementById('board-frame').src = c.boardUrl;
+});
+</script>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="data/sources.js"></script>
+<script src="assets/py.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

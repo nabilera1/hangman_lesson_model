@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코드 실험실 | 행맨으로 배우는 알고리즘과 프로그래밍</title>
+<meta name="description" content="화분 키우기 행맨 게임으로 배우는 고등학교 정보 알고리즘과 프로그래밍 – 수업 모형 연수 자료, 브라우저 코드 실행, 퀴즈">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body data-root="../" data-page="playground">
+<main class="wrap">
+<p class="kicker">코드 실험실</p>
+<h1>예시 코드를 골라 실행하고 고쳐 보기</h1>
+<p class="lead">연수와 수업에서 쓰는 예시 코드 9개를 이곳에서 바로 실행할 수 있습니다. 고친 코드는 [복사]해서 내 컴퓨터나 Colab에 붙여 넣어 보관하세요. 이 페이지를 새로고침하면 처음 코드로 돌아갑니다.</p>
+
+<div class="table-wrap"><table id="file-list">
+<tr><th>파일</th><th>설명</th><th>열기</th></tr>
+</table></div>
+
+<h2 id="editor-title">코드</h2>
+<div class="btns" id="file-links"></div>
+<div id="editor-slot"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var files = [
+    ['source/game_행맨_1_기본.py', '5차시 기본 버전 – 리스트·반복·조건만 사용 (입력 검사는 7차시용으로 일부러 생략)'],
+    ['source/game_행맨_빈칸채우기.py', '5차시 보충 – 빈칸 ①~⑩ 채우기 (채우기 전에는 SyntaxError)'],
+    ['source/game_행맨_2_함수.py', '6차시 함수 버전 – 함수 7개, main() 조립, 입력 검사'],
+    ['source/game_행맨_3_산출물예시.py', '산출물 예시 상 – 함수 12개, 딕셔너리, 2차원 리스트, 중첩 반복'],
+    ['source/game_행맨_산출물예시_중.py', '산출물 예시 중 – 함수 4개, 딕셔너리(뜻 힌트), 기록표'],
+    ['source/game_행맨_산출물예시_하.py', '산출물 예시 하 – 함수 없이 한 판 완성, 순서도 번호 주석'],
+    ['source/행맨_테스트.py', '7차시 – 테스트 케이스 7개를 두 버전에 자동 실행'],
+    ['source/행맨_심화_글자빈도.py', '심화 – 글자 빈도, 확률, 경우의 수, 전략 비교'],
+    ['teacher/game_행맨_빈칸채우기_정답.py', '교사용 – 빈칸 채우기 정답'],
+  ];
+  var table = document.getElementById('file-list');
+  files.forEach(function (f) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><code></code></td><td></td><td><button class="btn small" type="button">열기</button></td>';
+    tr.querySelector('code').textContent = f[0].split('/').pop();
+    tr.children[1].textContent = f[1];
+    tr.querySelector('button').onclick = function () { open(f[0], true); };
+    table.append(tr);
+  });
+  function open(path, scroll) {
+    if (!(path in HM_SOURCES)) path = files[0][0];
+    history.replaceState(null, '', '?file=' + encodeURIComponent(path));
+    document.getElementById('editor-title').textContent = path.split('/').pop();
+    var links = document.getElementById('file-links');
+    links.innerHTML = '';
+    [['깃허브에서 보기', HM_URL.blob(path), false], ['파일 내려받기', HM_URL.local(path), true]].forEach(function (l) {
+      var a = document.createElement('a');
+      a.className = 'btn small ghost'; a.textContent = l[0]; a.href = l[1];
+      if (l[2]) a.setAttribute('download', path.split('/').pop()); else { a.target = '_blank'; a.rel = 'noopener'; }
+      links.append(a);
+    });
+    HM_PY.stop();
+    var slot = document.getElementById('editor-slot');
+    slot.innerHTML = '';
+    var cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.dataset.title = path.split('/').pop();
+    cell.dataset.file = path;
+    slot.append(cell);
+    HM_makeCell(cell);
+    if (scroll) document.getElementById('editor-title').scrollIntoView({ behavior: 'smooth' });
+  }
+  open(new URLSearchParams(location.search).get('file') || files[0][0], false);
+});
+</script>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="data/sources.js"></script>
+<script src="assets/py.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

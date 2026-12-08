@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>심화 글자 빈도와 확률 | 행맨으로 배우는 알고리즘과 프로그래밍</title>
+<meta name="description" content="화분 키우기 행맨 게임으로 배우는 고등학교 정보 알고리즘과 프로그래밍 – 수업 모형 연수 자료, 브라우저 코드 실행, 퀴즈">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body data-root="../" data-page="extra">
+<main class="wrap">
+<p class="kicker">심화 · 수학 연계 (확률, 경우의 수)</p>
+<h1>글자 빈도로 '먼저 고를 글자' 찾기</h1>
+<p class="lead">행맨에서 첫 글자로 무엇을 고르면 맞힐 확률이 가장 높을까요? 딕셔너리로 직접 세어 보고, 전략끼리 승률을 비교합니다.</p>
+
+<div class="toc"><b>차례</b> ·
+  <a href="#s1">1. 빈도 세기</a> · <a href="#s2">2. 확률</a> · <a href="#s3">3. 경우의 수</a> · <a href="#s4">4. 전략 비교</a> · <a href="#s5">5. 탐구 과제</a>
+</div>
+
+<h2 id="s1">1. 딕셔너리로 글자 빈도 세기</h2>
+<p>각 알파벳이 <b>들어 있는 단어 수</b>를 셉니다. 한 단어 안에 같은 글자가 여러 번 있어도 1번만 셉니다. 행맨에서는 한 번 맞히면 그 글자가 모두 공개되기 때문입니다.</p>
+<div class="cell" data-title="우리 단어장으로 바꾸어 실행해 보세요">
+<textarea>
+def 글자빈도(단어목록):
+    빈도 = {}
+    for 단어 in 단어목록:
+        for 글자 in set(단어):                    # 'llama' → {'l', 'a', 'm'}
+            빈도[글자] = 빈도.get(글자, 0) + 1    # 처음 보는 글자는 0에서 시작
+    return 빈도
+
+단어장 = ['cat', 'dog', 'lion', 'tiger', 'panda', 'koala', 'llama', 'zebra']
+빈도 = 글자빈도(단어장)
+
+# 많이 나온 순서로 정렬해서 위에서 5개 보기
+순서 = sorted(빈도, key=빈도.get, reverse=True)
+for 글자 in 순서[:5]:
+    print(글자, 빈도[글자], f'{빈도[글자] / len(단어장) * 100:.1f}%')
+</textarea>
+</div>
+
+<h2 id="s2">2. 확률 비교 – 동물 단어 64개</h2>
+<div class="grid">
+  <div class="card"><div class="stat">50.0%</div><div class="stat-label">a가 들어 있는 단어 32 / 64</div></div>
+  <div class="card"><div class="stat">1.6%</div><div class="stat-label">x가 들어 있는 단어 1 / 64 (fox)</div></div>
+</div>
+<p>'알파벳은 26개니까 어떤 글자든 1/26'이라고 생각하기 쉽지만, 실제 단어 속 글자는 고르게 나오지 않습니다. 그래서 데이터를 직접 세어 보아야 합니다.</p>
+
+<h2 id="s3">3. 경우의 수 – 처음 두 글자를 고르는 방법</h2>
+<p>같은 글자를 다시 고르지 않을 때 첫 글자 26가지, 두 번째 글자 25가지이므로 26 × 25 = 650가지입니다. 중첩 반복으로 직접 세어 확인합니다.</p>
+<div class="cell" data-title="중첩 반복으로 경우의 수 세기">
+<textarea>
+경우 = 0
+for 첫째 in 'abcdefghijklmnopqrstuvwxyz':
+    for 둘째 in 'abcdefghijklmnopqrstuvwxyz':
+        if 첫째 != 둘째:              # 같은 글자를 다시 고르지 않는다
+            경우 += 1
+print(경우, '가지')
+print('26 × 25 =', 26 * 25)
+# 도전: 세 글자일 때는? (26 × 25 × 24)
+</textarea>
+</div>
+
+<h2 id="s4">4. 전략 비교 – 알고리즘 개선</h2>
+<p>64개 단어 모두에 같은 방법으로 도전했을 때의 결과입니다(6번 틀리면 패). 아래 칸을 실행하면 같은 표가 직접 계산되어 나옵니다.</p>
+<div class="table-wrap"><table>
+<tr><th>전략</th><th>방법</th><th>승률</th><th>평균 틀린 횟수</th></tr>
+<tr><td>알파벳 순서</td><td>a, b, c, … 차례로</td><td>0.0%</td><td>6.0</td></tr>
+<tr><td>키보드 순서</td><td>q, w, e, … 차례로</td><td>1.6%</td><td>5.98</td></tr>
+<tr><td>빈도 순서</td><td>전체 빈도표 순서대로 (고정)</td><td>10.9%</td><td>5.81</td></tr>
+<tr><td>후보 좁히기</td><td>알게 된 정보와 맞는 후보만 남기고, 그 안에서 빈도를 다시 세어 고르기</td><td>100.0%</td><td>0.78</td></tr>
+</table></div>
+<div class="cell" data-title="행맨_심화_글자빈도.py" data-file="source/행맨_심화_글자빈도.py"></div>
+<div class="note">후보 좁히기는 '비밀 단어가 이 목록 안에 있다'는 것을 아는 유리한 조건입니다. 그래도 같은 빈도 아이디어를 <b>정보가 생길 때마다 다시 적용</b>하면 성능이 크게 달라진다는 것을 보여 줍니다. 8차시 '성능 평가'와 연결할 수 있습니다.</div>
+
+<h2 id="s5">5. 탐구 과제</h2>
+<div class="table-wrap"><table>
+<tr><th>수준</th><th>활동</th></tr>
+<tr><td>기본</td><td>1번 칸의 단어장을 우리 모둠 주제 단어로 바꾸어 빈도 상위 5개와 비율 구하기</td></tr>
+<tr><td>응용</td><td>3번 칸을 고쳐 세 글자일 때(26 × 25 × 24)의 경우의 수를 중첩 반복으로 확인하기</td></tr>
+<tr><td>심화</td><td>4번 칸의 전략들 딕셔너리에 '모음 먼저(aeiou 다음 빈도 순서)' 전략을 추가해 승률 비교하기</td></tr>
+</table></div>
+<div class="btns">
+  <a class="btn" href="quiz.html?set=extra">심화 퀴즈 풀기</a>
+  <a class="btn ghost" href="playground.html?file=source/행맨_심화_글자빈도.py">코드 실험실에서 열기</a>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="data/sources.js"></script>
+<script src="assets/py.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

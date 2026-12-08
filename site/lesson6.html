@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6차시 함수와 자료 구조 | 행맨으로 배우는 알고리즘과 프로그래밍</title>
+<meta name="description" content="화분 키우기 행맨 게임으로 배우는 고등학교 정보 알고리즘과 프로그래밍 – 수업 모형 연수 자료, 브라우저 코드 실행, 퀴즈">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body data-root="../" data-page="lesson6">
+<main class="wrap">
+<p class="kicker">6차시 · 구현 단계 ② (본시)</p>
+<h1>함수로 정리하고, 딕셔너리·2차원 리스트로 확장하기</h1>
+<p class="lead">규칙이 바뀌어도 고치기 쉬운 코드로 만들려면 어떻게 해야 할까요? 2차시에 나눈 하위 문제 하나를 함수 하나로 바꾸고, 주제·난이도·기록 기능을 자료 구조로 더합니다.</p>
+
+<div class="toc"><b>차례</b> ·
+  <a href="#s1">1. 함수 기초</a> · <a href="#s2">2. 리팩터링</a> · <a href="#s3">3. 입력 검사 함수</a> · <a href="#s4">4. main() 조립</a> · <a href="#s5">5. 딕셔너리</a> · <a href="#s6">6. 2차원 리스트</a> · <a href="#s7">7. 산출물 예시</a>
+</div>
+
+<h3>오늘의 목표</h3>
+<ul>
+  <li>하위 문제를 매개변수와 반환값이 있는 함수로 분리하고 main()에서 조립할 수 있다.</li>
+  <li>딕셔너리와 2차원 리스트를 목적에 맞게 선택하여 게임을 확장할 수 있다.</li>
+</ul>
+
+<h2 id="s1">1. 함수는 무엇을 받고 무엇을 돌려줄까?</h2>
+<div class="table-wrap"><table>
+<tr><th>용어</th><th>뜻</th><th>예</th></tr>
+<tr><td>매개변수</td><td>함수가 일을 하려고 받아 오는 값</td><td><code>def 모두맞췄는지(비밀단어, 맞춘단어):</code></td></tr>
+<tr><td>반환값 (return)</td><td>함수가 일을 마치고 돌려주는 값</td><td><code>return True</code></td></tr>
+<tr><td>호출</td><td>함수를 실제로 실행시키는 것</td><td><code>모두맞췄는지('cat', 'tac')</code></td></tr>
+</table></div>
+<div class="cell" data-title="print와 return의 차이">
+<textarea>
+def 소개():
+    print('화분 키우기 행맨')      # 출력만 하고 돌려주는 값은 없다
+
+def 남은기회(틀린단어):
+    return 6 - len(틀린단어)        # 계산한 값을 돌려준다
+
+결과 = 소개()
+print('소개()의 반환값:', 결과)    # None
+
+기회 = 남은기회('zq')
+print('남은 기회:', 기회)          # 4
+print('남은 기회 x 10:', 기회 * 10) # 돌려받은 값은 계산에 다시 쓸 수 있다
+</textarea>
+</div>
+<div class="note">함수 안에서 만든 변수는 함수가 끝나면 사라집니다(지역 변수). 함수 밖에서 그 값을 쓰려면 반드시 <code>return</code>으로 돌려주고 받아야 합니다.</div>
+
+<h2 id="s2">2. 리팩터링 – 하위 문제 하나 = 함수 하나</h2>
+<p>리팩터링은 <b>동작은 그대로 두고 구조만 개선</b>하는 것입니다. 함수로 나눈 뒤에는 반드시 실행해 결과가 같은지 확인합니다.</p>
+<div class="table-wrap"><table>
+<tr><th>하위 문제 (활동지 2)</th><th>기본 버전 (한 덩어리)</th><th>함수 버전</th></tr>
+<tr><td>게임 소개</td><td>print 여러 줄</td><td><code>행맨게임소개()</code></td></tr>
+<tr><td>단어 고르기</td><td><code>random.choice(단어목록)</code></td><td><code>비밀단어생성(단어목록)</code> → 비밀 단어</td></tr>
+<tr><td>화면 그리기</td><td>그림 print + for 반복</td><td><code>게임화면생성(화분그림, 틀린단어, 맞춘단어, 비밀단어)</code></td></tr>
+<tr><td>입력 받기·검사</td><td><code>input()</code> 한 줄 (검사 없음)</td><td><code>알파벳한글자리턴(단어목록)</code> → 알파벳 한 글자</td></tr>
+<tr><td>종료 조건 ①</td><td>깃발 변수 + for</td><td><code>모두맞췄는지(비밀단어, 맞춘단어)</code> → True / False</td></tr>
+<tr><td>다시 하기</td><td>없음</td><td><code>게임재실행()</code> → True / False</td></tr>
+<tr><td>조립</td><td>–</td><td><code>main()</code> – 바깥 while(여러 판) 안에 안쪽 while(한 판)</td></tr>
+</table></div>
+<div class="cell" data-title="깃발 변수를 함수로 – return으로 바로 끝내기">
+<textarea>
+def 모두맞췄는지(비밀단어, 맞춘단어):
+    """비밀 단어의 글자를 모두 맞혔으면 True, 하나라도 못 맞혔으면 False."""
+    for 글자 in 비밀단어:
+        if 글자 not in 맞춘단어:
+            return False        # 못 맞힌 글자를 찾는 즉시 함수 끝
+    return True                 # 반복을 끝까지 통과하면 모두 맞힌 것
+
+print(모두맞췄는지('cat', 'tac'))      # True
+print(모두맞췄는지('apple', 'ap'))     # False
+print(모두맞췄는지('banana', 'abn'))   # ?
+</textarea>
+</div>
+
+<h2 id="s3">3. 입력 검사 함수 – 올바른 글자가 들어올 때까지 다시 묻기</h2>
+<p>검사 순서가 중요합니다. 공백 제거·소문자 변환 → 한 글자인가 → a~z인가 → 이미 쓴 글자인가. 실행한 뒤 <code>A</code>, <code>ab</code>, <code>1</code>, <code>ㄱ</code>, <code>z</code>, <code>e</code>를 차례로 넣어 보세요.</p>
+<div class="cell" data-title="알파벳한글자리턴()">
+<textarea>
+def 알파벳한글자리턴(사용한글자):
+    """올바른 알파벳 한 글자가 입력될 때까지 다시 묻고, 그 글자를 돌려준다."""
+    while True:
+        guess = input('알파벳 한 글자 > ').strip().lower()   # ' A ' → 'a'
+        if len(guess) != 1:                                 # 빈 입력, 'ab' 걸러내기
+            print('한 글자만 입력해 주세요.')
+        elif guess not in 'abcdefghijklmnopqrstuvwxyz':     # 숫자, 기호, 한글 걸러내기
+            print('알파벳(a~z)만 입력해 주세요.')
+        elif guess in 사용한글자:                           # 이미 입력한 글자 걸러내기
+            print('이미 입력한 글자입니다. 다른 글자를 고르세요.')
+        else:
+            return guess                                    # 모든 검사를 통과하면 돌려준다
+
+글자 = 알파벳한글자리턴('z')       # z는 이미 사용한 글자라고 가정
+print('받은 글자:', 글자)
+</textarea>
+</div>
+
+<h2 id="s4">4. main() – 함수를 조립하는 중첩 반복</h2>
+<p>main()은 하위 문제를 맡은 함수들을 순서대로 불러 게임을 조립합니다. 바깥 while은 <b>여러 판</b>, 안쪽 while은 <b>한 판</b>입니다. 입력 검사 함수가 한 글자만 돌려주므로 이제 종료 조건을 <code>==</code>로 써도 안전합니다.</p>
+<pre class="static-code"><code class="language-python">def main():
+    행맨게임소개()
+    while True:                                   # 바깥 반복: 여러 판
+        비밀단어 = 비밀단어생성(단어목록)
+        맞춘단어 = ''
+        틀린단어 = ''
+        while True:                               # 안쪽 반복: 한 판
+            게임화면생성(화분그림, 틀린단어, 맞춘단어, 비밀단어)
+            guess = 알파벳한글자리턴(틀린단어 + 맞춘단어)
+            if guess in 비밀단어:
+                맞춘단어 = 맞춘단어 + guess
+                if 모두맞췄는지(비밀단어, 맞춘단어):    # 종료 조건 ①
+                    print('\n꽃이 피었어요! 정답은', 비밀단어)
+                    break
+            else:
+                틀린단어 = 틀린단어 + guess
+                if len(틀린단어) == 최대틀림:           # 종료 조건 ②
+                    ...
+                    break
+        if not 게임재실행():
+            break
+
+if __name__ == '__main__':      # 이 파일을 직접 실행할 때만 main()을 부른다
+    main()</code></pre>
+<p>전체 함수 버전을 실행해 보세요. 한 판이 끝나면 다시 할지 묻습니다.</p>
+<div class="cell" data-title="game_행맨_2_함수.py" data-file="source/game_행맨_2_함수.py"></div>
+
+<h2 id="s5">5. 탐구 2 – 주제별 단어와 뜻은 어떤 구조에 담을까? (딕셔너리)</h2>
+<p>딕셔너리는 <b>키 → 값</b>을 짝지어 저장합니다. 딕셔너리 안에 딕셔너리를 넣으면 '주제 → {영단어 → 뜻}'을 한 번에 담을 수 있습니다.</p>
+<div class="cell" data-title="단어사전과 점수">
+<textarea>
+단어사전 = {
+    '동물': {'cat': '고양이', 'tiger': '호랑이', 'rabbit': '토끼'},
+    '과일': {'apple': '사과', 'grape': '포도', 'lemon': '레몬'},
+    '정보': {'list': '리스트', 'loop': '반복', 'input': '입력'},
+}
+
+print(list(단어사전.keys()))            # 주제 목록
+print(단어사전['과일'])                 # 과일 주제의 단어와 뜻
+print(단어사전['과일']['grape'])        # 뜻 힌트: 포도
+
+for 단어 in 단어사전['동물']:           # 딕셔너리를 for로 돌면 키가 나온다
+    print(단어, '→', 단어사전['동물'][단어])
+
+점수 = {'승': 0, '패': 0}
+결과 = '승'
+점수[결과] += 1                         # if 없이 결과별로 누적
+print(점수)
+</textarea>
+</div>
+
+<h2 id="s6">6. 탐구 3 – 여러 판의 기록을 표처럼 저장하려면? (2차원 리스트)</h2>
+<p>2차원 리스트는 <b>리스트 안의 리스트</b>입니다. <code>표[행][열]</code> 순서로 읽습니다. 행·열 순서를 바꾸어 쓰는 실수가 가장 많으니 주의하세요.</p>
+<div class="cell" data-title="난이도표로 후보 단어 고르기">
+<textarea>
+# 난이도표[행] = [이름, 최소 글자 수, 최대 글자 수, 뜻 힌트 제공]
+난이도표 = [['쉬움', 3, 5, True],
+        ['보통', 5, 6, False],
+        ['어려움', 7, 20, False]]
+
+print(난이도표[2])          # 어려움 행
+print(난이도표[2][1])       # 7 : 어려움의 최소 글자 수
+
+과일 = ['apple', 'grape', 'lemon', 'banana', 'cherry', 'pineapple', 'strawberry']
+난이도 = 난이도표[0]        # 쉬움 → 1 이나 2 로 바꾸어 보세요
+최소, 최대 = 난이도[1], 난이도[2]
+후보 = []
+for 단어 in 과일:
+    if 최소 <= len(단어) <= 최대:
+        후보.append(단어)
+print(난이도[0], '후보:', 후보)
+</textarea>
+</div>
+<div class="cell" data-title="기록표를 중첩 반복으로 표처럼 출력하기">
+<textarea>
+기록표 = []                                       # 처음엔 빈 표
+기록표.append([1, '과일', '쉬움', 'grape', '승', 1])   # 한 판이 끝날 때마다 한 행 추가
+기록표.append([2, '동물', '보통', 'rabbit', '승', 4])
+기록표.append([3, '정보', '어려움', 'algorithm', '패', 6])
+
+제목줄 = ['판', '주제', '난이도', '단어', '결과', '틀림']
+for 행 in [제목줄] + 기록표:          # 바깥 반복: 행
+    for 칸 in 행:                    # 안쪽 반복: 그 행의 칸
+        print(str(칸).ljust(10), end='')   # 10칸 폭으로 왼쪽 정렬
+    print()
+print('총', len(기록표), '판')
+</textarea>
+</div>
+<div class="cell" data-title="키보드판 – 맞힌 글자는 대문자, 틀린 글자는 ·">
+<textarea>
+키보드판 = [list('qwertyuiop'),
+        list('asdfghjkl'),
+        list('zxcvbnm')]
+맞춘단어 = 'ae'
+틀린단어 = 'zx'
+
+for 행 in range(len(키보드판)):            # 바깥 반복: 줄(행)
+    print(' ' * 행, end='')                 # 줄마다 한 칸씩 들여쓰기
+    for 열 in range(len(키보드판[행])):     # 안쪽 반복: 그 줄의 글자(열)
+        글자 = 키보드판[행][열]             # [행][열] 순서에 주의
+        if 글자 in 맞춘단어:
+            print(글자.upper(), end=' ')
+        elif 글자 in 틀린단어:
+            print('·', end=' ')
+        else:
+            print(글자, end=' ')
+    print()
+</textarea>
+</div>
+
+<h2 id="s7">7. 산출물 예시 (상) – 모두 합치면</h2>
+<p>함수 12개, 딕셔너리(주제별 단어·뜻, 점수), 2차원 리스트(난이도표·키보드판·기록표), 중첩 반복, 입력 검사를 모두 사용한 예시입니다. 주제와 난이도를 번호로 고르고 플레이해 보세요. 중·하 수준 예시는 <a href="playground.html">코드 실험실</a>에서 실행할 수 있습니다.</p>
+<div class="cell" data-title="game_행맨_3_산출물예시.py" data-file="source/game_행맨_3_산출물예시.py"></div>
+
+<h2>정리 – 우리 게임은 얼마나 성장했을까?</h2>
+<div class="table-wrap"><table>
+<tr><th>파일</th><th>줄 수</th><th>함수</th><th>딕셔너리</th><th>2차원 리스트</th></tr>
+<tr><td>기본 버전</td><td>45</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>함수 버전</td><td>84</td><td>7</td><td>0</td><td>0</td></tr>
+<tr><td>산출물 예시(상)</td><td>142</td><td>12</td><td>2</td><td>2 (실행 중 만드는 기록표 포함 3)</td></tr>
+</table></div>
+<p>줄 수는 늘었지만, 규칙이 바뀌었을 때 고칠 곳을 바로 찾을 수 있게 되었습니다. 다음 7차시에는 '친구가 이상한 값을 넣어도 버틸까?'를 테스트합니다.</p>
+<div class="btns">
+  <a class="btn" href="quiz.html?set=lesson6">6차시 퀴즈 풀기</a>
+  <a class="btn ghost" data-colab="notebooks/6차시_함수와_자료구조_실습.ipynb">Colab 실습 노트북</a>
+  <a class="btn ghost" href="lesson7.html">다음: 7차시</a>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="data/sources.js"></script>
+<script src="assets/py.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

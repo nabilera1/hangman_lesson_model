@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5차시 기본 버전 구현 | 행맨으로 배우는 알고리즘과 프로그래밍</title>
+<meta name="description" content="화분 키우기 행맨 게임으로 배우는 고등학교 정보 알고리즘과 프로그래밍 – 수업 모형 연수 자료, 브라우저 코드 실행, 퀴즈">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body data-root="../" data-page="lesson5">
+<main class="wrap">
+<p class="kicker">5차시 · 구현 단계 ① (본시)</p>
+<h1>기본 버전 구현 – 의사코드를 코드로</h1>
+<p class="lead">지난 시간에 만든 의사코드 한 줄 한 줄을 리스트·반복문·조건문으로 옮겨 '화분 키우기 행맨'을 완성합니다. 함수는 아직 쓰지 않습니다.</p>
+
+<div class="toc"><b>차례</b> ·
+  <a href="#s1">1. 필요한 도구</a> · <a href="#s2">2. 화면 그리기</a> · <a href="#s3">3. 입력과 판정</a> · <a href="#s4">4. 종료 조건</a> · <a href="#s5">5. 전체 실행</a> · <a href="#s6">6. 도전: 빈칸 채우기</a> · <a href="#s7">정리</a>
+</div>
+
+<h3>오늘의 목표</h3>
+<ul>
+  <li>의사코드를 리스트·반복문·조건문으로 옮겨 행맨 기본 버전을 구현할 수 있다.</li>
+  <li>문자열 인덱싱과 in 연산자를 활용하여 밑줄 단어 화면을 만들 수 있다.</li>
+</ul>
+
+<h2 id="s1">1. 행맨을 만드는 데 필요한 파이썬 도구</h2>
+<p>행맨에 필요한 도구는 다섯 가지뿐입니다. 아래 코드를 실행하고 결과를 한 줄씩 확인해 보세요.</p>
+<div class="table-wrap"><table>
+<tr><th>도구</th><th>하는 일</th><th>행맨에서 쓰는 곳</th></tr>
+<tr><td><code>random.choice(리스트)</code></td><td>리스트에서 하나를 무작위로 고른다</td><td>비밀 단어 고르기</td></tr>
+<tr><td><code>문자열 + 문자열</code></td><td>뒤에 이어 붙인다</td><td>맞힌 글자·틀린 글자 기억하기</td></tr>
+<tr><td><code>A in B</code></td><td>B 안에 A가 들어 있으면 True</td><td>입력한 글자 판정, 밑줄 단어 만들기</td></tr>
+<tr><td><code>len()</code></td><td>길이(글자 수, 항목 수)</td><td>틀린 횟수 = 그림 번호</td></tr>
+<tr><td><code>while True</code> + <code>break</code></td><td>끝날 때까지 반복, 조건이 되면 탈출</td><td>게임 한 판 진행</td></tr>
+</table></div>
+<div class="cell" data-title="도구 확인하기">
+<textarea>
+import random
+
+단어목록 = ['cat', 'dog', 'apple']
+print(random.choice(단어목록))   # 실행할 때마다 달라질 수 있어요
+
+print('a' in 'panda')            # True
+print('z' in 'panda')            # False
+print(len(''))                   # 빈 문자열의 길이는 0
+
+맞춘단어 = ''
+맞춘단어 = 맞춘단어 + 'p'
+맞춘단어 = 맞춘단어 + 'a'
+print(맞춘단어, len(맞춘단어))    # pa 2
+</textarea>
+</div>
+
+<h2 id="s2">2. 탐구 1 – 그림과 밑줄 단어는 어떻게 화면에 나타날까?</h2>
+<h3>틀린 횟수 = 그림 번호(인덱스)</h3>
+<p>화분 그림 7장을 리스트에 순서대로 담아 두면, <b>틀린 글자의 수가 곧 보여 줄 그림의 인덱스</b>가 됩니다. 처음에는 틀린 글자가 0개이므로 <code>화분그림[0]</code>, 2개 틀리면 <code>화분그림[2]</code>입니다.</p>
+<div class="cell" data-title="틀린단어를 바꾸어 가며 실행해 보세요">
+<textarea>
+화분그림 = ['물방울 ●●●●●●  (새싹이 자라요)',
+        '물방울 ●●●●●○',
+        '물방울 ●●●●○○',
+        '물방울 ●●●○○○',
+        '물방울 ●●○○○○',
+        '물방울 ●○○○○○',
+        '물방울 ○○○○○○  (물이 다 떨어졌어요)']
+
+틀린단어 = 'zq'          # '' 또는 'zqxvwk' 로 바꾸어 보세요
+print('틀린 횟수:', len(틀린단어))
+print(화분그림[len(틀린단어)])
+</textarea>
+</div>
+<div class="note">생각해 보기: 그림은 7장인데 왜 6번 틀리면 끝날까요? 인덱스는 0부터 6까지이고, 0번 그림은 '하나도 안 틀린 상태'이기 때문입니다.</div>
+
+<h3>밑줄 단어 만들기</h3>
+<p>비밀 단어의 글자를 for 반복으로 하나씩 꺼내, 맞춘단어 안에 있으면 그 글자를, 없으면 <code>_</code>를 출력합니다.</p>
+<div class="cell" data-title="맞춘단어를 'pl', 'aple' 로 바꾸어 보세요">
+<textarea>
+비밀단어 = 'apple'
+맞춘단어 = 'p'
+
+for 글자 in 비밀단어:
+    if 글자 in 맞춘단어:        # in 연산자: 문자열 안에 그 글자가 있나?
+        print(글자, end=' ')    # end=' ' : 줄을 바꾸지 않고 한 칸 띄우기
+    else:
+        print('_', end=' ')
+print()                         # 다 출력한 뒤 줄 바꾸기
+</textarea>
+</div>
+
+<h2 id="s3">3. 탐구 2 – 입력한 글자는 어디에 기록해야 할까?</h2>
+<p><code>input()</code>으로 글자를 받고, 비밀 단어 안에 있으면 맞춘단어에, 없으면 틀린단어에 이어 붙입니다. 실행하면 아래에 입력 칸이 나타납니다.</p>
+<div class="cell" data-title="입력과 판정">
+<textarea>
+비밀단어 = 'apple'
+맞춘단어 = ''
+틀린단어 = ''
+
+guess = input('알파벳 한 글자 > ')
+if guess in 비밀단어:
+    맞춘단어 = 맞춘단어 + guess
+    print('맞았어요!')
+else:
+    틀린단어 = 틀린단어 + guess
+    print('틀렸어요!')
+
+print('맞춘단어:', 맞춘단어, '/ 틀린단어:', 틀린단어)
+</textarea>
+</div>
+<div class="note warn">실험: 아무것도 쓰지 않고 Enter만 눌러 보세요. '맞았어요!'가 나옵니다. 빈 문자열 <code>''</code>은 모든 문자열 안에 들어 있는 것으로 보기 때문입니다. 이 문제는 7차시에 테스트로 찾아 고칩니다.</div>
+
+<h2 id="s4">4. 탐구 3 – 게임은 언제, 어떻게 끝나야 할까?</h2>
+<p>종료 조건은 두 가지입니다.</p>
+<div class="table-wrap"><table>
+<tr><th>종료 조건</th><th>방법</th><th>출력</th></tr>
+<tr><td>① 모두 맞힘</td><td>깃발 변수 <code>모두맞춤</code>을 True로 두고, 못 맞힌 글자가 하나라도 있으면 False로 바꾼다</td><td>꽃이 피었어요! 정답은 ○○</td></tr>
+<tr><td>② 6번 틀림</td><td><code>len(틀린단어) >= len(화분그림) - 1</code></td><td>물이 다 떨어졌어요. 정답은 ○○</td></tr>
+</table></div>
+<div class="cell" data-title="깃발 변수 – 맞춘단어를 바꾸어 True가 나오게 해 보세요">
+<textarea>
+비밀단어 = 'tiger'
+맞춘단어 = 'tigr'
+
+모두맞춤 = True                  # 일단 '모두 맞혔다'고 깃발을 세운다
+for 글자 in 비밀단어:
+    if 글자 not in 맞춘단어:     # 못 맞힌 글자를 하나라도 찾으면
+        모두맞춤 = False         # 깃발을 내린다
+
+if 모두맞춤:
+    print('꽃이 피었어요! 정답은', 비밀단어)
+else:
+    print('아직 못 맞힌 글자가 있어요.')
+</textarea>
+</div>
+<details><summary>왜 == 6 이 아니라 >= 를 쓸까요?</summary>
+<p>기본 버전은 입력 검사가 없어서 <code>xy</code>처럼 두 글자를 넣으면 틀린 글자 수가 5에서 7로 건너뛸 수 있습니다. <code>== 6</code>이면 6을 지나쳐 게임이 끝나지 않고, 다음 화면에서 <code>화분그림[7]</code>을 꺼내다 IndexError가 납니다. <code>>=</code>는 7이어도 참이므로 안전하게 끝납니다.</p>
+</details>
+
+<h2 id="s5">5. 전체 실행 – 의사코드와 코드 맞대어 보기</h2>
+<div class="table-wrap"><table>
+<tr><th>의사코드 (활동지 3)</th><th>파이썬 코드</th></tr>
+<tr><td>비밀단어 ← 단어 목록에서 무작위로 하나</td><td><code>비밀단어 = random.choice(단어목록)</code></td></tr>
+<tr><td>맞춘글자 ← "", 틀린글자 ← ""</td><td><code>맞춘단어 = ''</code>, <code>틀린단어 = ''</code></td></tr>
+<tr><td>반복:</td><td><code>while True:</code></td></tr>
+<tr><td>그림[틀린글자 수] 출력</td><td><code>print(화분그림[len(틀린단어)])</code></td></tr>
+<tr><td>밑줄 단어 출력</td><td><code>for 글자 in 비밀단어:</code> → 맞춘 글자면 글자, 아니면 _</td></tr>
+<tr><td>글자 ← 입력받기</td><td><code>guess = input('알파벳 한 글자 > ')</code></td></tr>
+<tr><td>만약 글자가 비밀단어 안에 있으면 맞춘글자에 추가</td><td><code>if guess in 비밀단어:</code> → <code>맞춘단어 = 맞춘단어 + guess</code></td></tr>
+<tr><td>모든 글자를 맞혔으면 승리 후 종료</td><td>깃발 변수 <code>모두맞춤</code> → <code>break</code></td></tr>
+<tr><td>아니면 틀린글자에 추가, 6번이면 종료</td><td><code>틀린단어 = 틀린단어 + guess</code> → <code>>=</code> 검사 → <code>break</code></td></tr>
+</table></div>
+<p>아래는 완성된 기본 버전(game_행맨_1_기본.py)입니다. 실행해서 한 판은 이기고, 한 판은 져 보세요. 입력을 기다리는 중에 [멈춤]을 누르면 게임을 끝낼 수 있습니다.</p>
+<div class="cell" data-title="game_행맨_1_기본.py" data-file="source/game_행맨_1_기본.py"></div>
+
+<h2 id="s6">6. 도전 – 빈칸 채우기 ①~⑩</h2>
+<p>기본 버전에서 중요한 곳 10군데를 <code>______</code>로 비웠습니다. 빈칸을 채운 뒤 실행해 보세요. 빈칸이 남아 있으면 SyntaxError가 납니다.</p>
+<div class="cell" data-title="game_행맨_빈칸채우기.py" data-file="source/game_행맨_빈칸채우기.py"></div>
+<details><summary>정답 보기</summary>
+<div class="table-wrap"><table>
+<tr><th>빈칸</th><th>정답</th><th>이유</th></tr>
+<tr><td>①</td><td><code>random</code></td><td>무작위 선택 모듈을 불러온다</td></tr>
+<tr><td>②</td><td><code>choice</code></td><td>리스트에서 하나를 고르는 함수</td></tr>
+<tr><td>③</td><td><code>''</code></td><td>맞힌 글자를 담을 빈 문자열</td></tr>
+<tr><td>④</td><td><code>True</code></td><td>끝날 때까지 계속 반복</td></tr>
+<tr><td>⑤</td><td><code>len(틀린단어)</code></td><td>틀린 횟수 = 그림 번호</td></tr>
+<tr><td>⑥</td><td><code>in</code></td><td>맞춘단어 안에 있는지 검사</td></tr>
+<tr><td>⑦</td><td><code>input</code></td><td>키보드로 글자를 입력받기</td></tr>
+<tr><td>⑧</td><td><code>False</code></td><td>못 맞힌 글자가 있으면 깃발을 내린다</td></tr>
+<tr><td>⑨</td><td><code>break</code></td><td>게임 반복을 끝낸다</td></tr>
+<tr><td>⑩</td><td><code>6</code></td><td>6번 틀리면 끝</td></tr>
+</table></div>
+<p>교사용 정답 파일: <a data-blob="teacher/game_행맨_빈칸채우기_정답.py">game_행맨_빈칸채우기_정답.py</a></p>
+</details>
+
+<h2 id="s7">정리 – 기본 버전의 아쉬운 점은?</h2>
+<ul>
+  <li>코드가 한 덩어리라서 '주제 고르기' 같은 기능을 넣으려면 어디를 고쳐야 할지 찾기 어렵습니다. → 6차시: 함수로 정리하기</li>
+  <li>대문자, 두 글자, 빈 입력, 이미 입력한 글자를 넣으면 이상하게 동작합니다. → 7차시: 테스트 케이스로 찾고 고치기</li>
+</ul>
+<div class="btns">
+  <a class="btn" href="quiz.html?set=lesson5">5차시 퀴즈 풀기</a>
+  <a class="btn ghost" data-colab="notebooks/5차시_행맨_기본버전_실습.ipynb">Colab 실습 노트북</a>
+  <a class="btn ghost" href="lesson6.html">다음: 6차시</a>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="data/sources.js"></script>
+<script src="assets/py.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홈 | 행맨으로 배우는 알고리즘과 프로그래밍</title>
+<meta name="description" content="화분 키우기 행맨 게임으로 배우는 고등학교 정보 알고리즘과 프로그래밍 – 수업 모형 연수 자료, 브라우저 코드 실행, 퀴즈">
+<link rel="stylesheet" href="site/assets/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body data-root="" data-page="home">
+<main class="wrap">
+<section class="hero">
+  <div>
+    <p class="kicker">2026. 12. 11.(금) 정보교사 연수 · 고등학교 정보 알고리즘과 프로그래밍</p>
+    <div class="drops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
+    <h1>행맨 게임으로 배우는<br>알고리즘과 프로그래밍</h1>
+    <p class="lead">익숙한 놀이의 규칙을 컴퓨터가 실행할 수 있는 알고리즘과 프로그램으로 바꾸어 봅니다. 설치 없이 이 사이트에서 코드를 바로 실행하고, 퀴즈로 이해를 확인하고, 수업 자료를 내려받을 수 있습니다.</p>
+    <div class="btns">
+      <a class="btn" href="site/lesson5.html">학습 시작하기</a>
+      <a class="btn ghost" href="site/quiz.html">퀴즈 풀기</a>
+      <a class="btn ghost" data-zip>전체 자료 내려받기 (zip)</a>
+    </div>
+  </div>
+  <figure>
+    <img src="assets/photo-class-hangman-1.jpg" alt="행맨 게임 코드를 화면에 띄우고 한 줄씩 짚어 가며 설명하는 수업 장면" width="773" height="720">
+    <figcaption>대구과학고등학교 정보과학 수업에서 행맨 코드를 함께 읽는 모습</figcaption>
+  </figure>
+</section>
+
+<div class="grid">
+  <div class="card"><div class="stat">8차시</div><div class="stat-label">6단계 문제 해결 수업 모형</div></div>
+  <div class="card"><div class="stat">8개</div><div class="stat-label">주석을 단 예시 코드 (브라우저 실행)</div></div>
+  <div class="card"><div class="stat">5개</div><div class="stat-label">Colab 실습 노트북 (자동 확인)</div></div>
+  <div class="card"><div class="stat" id="quiz-count">40+</div><div class="stat-label">풀이가 있는 퀴즈 문항</div></div>
+</div>
+
+<h2>이렇게 공부해요</h2>
+<ol class="steps">
+  <li><b>읽고 실행하기</b> – 차시별 학습 페이지에서 설명을 읽고, 코드 칸의 [실행]을 눌러 결과를 확인합니다. 코드를 고쳐서 다시 실행해 보세요. 처음 실행할 때만 파이썬을 준비하느라 몇 초 걸립니다.</li>
+  <li><b>퀴즈로 확인하기</b> – 차시마다 퀴즈를 풀고, 틀린 문제는 풀이와 '코드로 직접 확인하기'로 다시 익힙니다.</li>
+  <li><b>Colab에서 실습하기</b> – 실습 노트북의 빈칸을 채우면 확인 칸이 [통과]/[다시]를 알려 줍니다. 구글 계정만 있으면 됩니다.</li>
+</ol>
+
+<h2>차시별 학습</h2>
+<div class="grid">
+  <div class="card">
+    <span class="tag">5차시 · 구현 ①</span>
+    <h3>기본 버전 구현</h3>
+    <p>의사코드를 리스트·반복문·조건문으로 옮겨 화분 키우기 행맨을 완성합니다.</p>
+    <div class="links"><a class="btn small" href="site/lesson5.html">학습하기</a><a class="btn small ghost" href="site/quiz.html?set=lesson5">퀴즈</a><a class="btn small ghost" data-colab="notebooks/5차시_행맨_기본버전_실습.ipynb">Colab</a></div>
+  </div>
+  <div class="card">
+    <span class="tag">6차시 · 구현 ②</span>
+    <h3>함수와 자료 구조</h3>
+    <p>하위 문제 하나를 함수 하나로 정리하고, 딕셔너리·2차원 리스트로 확장합니다.</p>
+    <div class="links"><a class="btn small" href="site/lesson6.html">학습하기</a><a class="btn small ghost" href="site/quiz.html?set=lesson6">퀴즈</a><a class="btn small ghost" data-colab="notebooks/6차시_함수와_자료구조_실습.ipynb">Colab</a></div>
+  </div>
+  <div class="card">
+    <span class="tag">7차시 · 테스트 및 개선</span>
+    <h3>테스트 케이스로 오류 찾기</h3>
+    <p>정상·경계·예외 입력으로 프로그램을 시험하고 입력 검사 함수를 직접 만들어 채점합니다.</p>
+    <div class="links"><a class="btn small" href="site/lesson7.html">학습하기</a><a class="btn small ghost" href="site/quiz.html?set=lesson7">퀴즈</a></div>
+  </div>
+  <div class="card">
+    <span class="tag">심화 · 수학 연계</span>
+    <h3>글자 빈도와 확률</h3>
+    <p>딕셔너리로 글자 빈도를 세고, 확률과 경우의 수로 '먼저 고를 글자' 전략을 비교합니다.</p>
+    <div class="links"><a class="btn small" href="site/extra.html">학습하기</a><a class="btn small ghost" href="site/quiz.html?set=extra">퀴즈</a></div>
+  </div>
+</div>
+
+<h2>선생님을 위한 자료</h2>
+<div class="grid">
+  <div class="card">
+    <h3>연수 안내</h3>
+    <p>2시간 진행표, 6단계 8차시 수업 흐름, 수행평가 계획과 상·중·하 산출물.</p>
+    <div class="links"><a class="btn small" href="site/training.html">연수 안내</a><a class="btn small ghost" href="site/quiz.html?set=teacher">교사용 퀴즈</a></div>
+  </div>
+  <div class="card">
+    <h3>연수 PPT와 노트북</h3>
+    <p>발표자 노트가 들어 있는 2시간 연수 PPT와 연수 실습 노트북.</p>
+    <div class="links"><a class="btn small" data-local="training/행맨_수업모형_연수_2시간.pptx">PPT 내려받기</a><a class="btn small ghost" data-colab="notebooks/연수_실습노트북.ipynb">연수 노트북 Colab</a></div>
+  </div>
+  <div class="card">
+    <h3>코드 실험실과 자료실</h3>
+    <p>예시 코드 8개를 골라 실행하고 고쳐 보기, 모든 파일 내려받기.</p>
+    <div class="links"><a class="btn small" href="site/playground.html">코드 실험실</a><a class="btn small ghost" href="site/downloads.html">자료실</a></div>
+  </div>
+  <div class="card dark">
+    <h3>소통 게시판</h3>
+    <p>연수 중 질문, 적용 계획, 채점 협의 의견을 실시간으로 함께 나눕니다.</p>
+    <div class="links"><a class="btn small" href="site/board.html">게시판 열기</a></div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var n = (window.HM_QUIZ || []).reduce(function (s, x) { return s + x.questions.length; }, 0);
+    if (n) document.getElementById('quiz-count').textContent = n + '문항';
+  });
+</script>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="site/assets/config.js"></script>
+<script src="site/data/sources.js"></script>
+<script src="site/data/quiz.js"></script>
+<script src="site/assets/py.js"></script>
+<script src="site/assets/app.js"></script>
+</body>
+</html>
