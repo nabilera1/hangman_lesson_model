@@ -102,7 +102,7 @@ const MONO = "Consolas";
   s.addText("6단계 문제 해결 수업 모형 · 8차시 프로젝트 수업 설계와 평가", { placeholder: "body" });
   T(s, "김동균 · 김해수남고등학교 정보교사", { x: 0.7, y: 5.7, w: 7, h: 0.4, fontSize: 14, color: "D5DED7" });
   s.addImage({ path: PHOTO, x: 8.5, y: 0.9, w: 4.2, h: 4.2 * 720 / 773, altText: "행맨 게임 코드를 한 줄씩 짚어 가며 설명하는 수업 장면", objectName: name("photo") });
-  T(s, "대구과학고등학교 정보과학 수업", { x: 8.5, y: 4.95, w: 4.2, h: 0.3, fontSize: 10, color: "B7C9BC", align: "right" });
+  T(s, "(대구과학고등학교 정보과학 수업 모습)", { x: 8.5, y: 4.95, w: 4.2, h: 0.3, fontSize: 10, color: "B7C9BC", align: "right" });
 
   // ===== 2. 진행표
   s = add("CONTENT", "시작", "2시간 진행표. 이론은 짧게, 본시 5~6차시를 선생님들이 학생이 되어 체험하는 데 시간 대부분을 씁니다. 각 세션 옆의 노트북 Part 번호를 미리 안내합니다.");
@@ -567,7 +567,7 @@ const MONO = "Consolas";
   card(s, 0.7, 5.05, 8.2, 1.6, HEX.ink2);
   T(s, [{ text: "수업·연수 목적으로 자유롭게 사용하시면 됩니다.", options: { breakLine: true } },
         { text: "김동균(nabilera1@naver.com)", options: { breakLine: true } },
-        { text: "블로그 : https://blog.naver.com/nabilera1/100020953719", options: {} }],
+        { text: "위키독스 : https://teacher.wikidocs.net/", options: {} }],
     { x: 1.0, y: 5.2, w: 7.7, h: 1.3, fontSize: 14, color: "D5DED7", valign: "middle" });
 
   await pres.writeFile({ fileName: OUT });

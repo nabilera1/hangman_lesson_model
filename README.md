@@ -42,5 +42,4 @@
 ## 저자와 저작권
 
 > 수업·연수 목적으로 자유롭게 사용하시면 됩니다.  
-> 김동균(nabilera1@naver.com)  
-> 블로그 : https://blog.naver.com/nabilera1/100020953719
+> 김동균(nabilera1@naver.com)

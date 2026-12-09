@@ -11,8 +11,7 @@ REPO = f"https://github.com/{REPO_NAME}"
 _아이디, _저장소 = REPO_NAME.split("/")
 SITE = f"https://{_아이디}.github.io/{_저장소}/"      # 깃허브 io 사이트 주소
 COPYRIGHT = ("> 수업·연수 목적으로 자유롭게 사용하시면 됩니다.  \n"
-             "> 김동균(nabilera1@naver.com)  \n"
-             "> 블로그 : https://blog.naver.com/nabilera1/100020953719")
+             "> 김동균(nabilera1@naver.com)")
 
 
 def url(kind, path):

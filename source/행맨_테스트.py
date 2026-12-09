@@ -14,7 +14,6 @@
 #  실행 방법: 이 파일을 게임 파일들과 같은 폴더에 두고  python 행맨_테스트.py
 #  수업·연수 목적으로 자유롭게 사용하시면 됩니다.
 #  김동균(nabilera1@naver.com)
-#  블로그 : https://blog.naver.com/nabilera1/100020953719
 # =====================================================================
 import builtins
 import contextlib
