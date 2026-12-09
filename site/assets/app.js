@@ -45,8 +45,7 @@
   footer.className = 'foot';
   footer.innerHTML = `<div class="wrap">
       <div class="copy">수업·연수 목적으로 자유롭게 사용하시면 됩니다.<br>
-        김동균(nabilera1@naver.com)<br>
-        블로그 : <a href="https://blog.naver.com/nabilera1/100020953719">https://blog.naver.com/nabilera1/100020953719</a></div>
+        김동균(nabilera1@naver.com)${page === 'home' ? '<br>\n        위키독스 : <a href="https://teacher.wikidocs.net/">https://teacher.wikidocs.net/</a>' : ''}</div>
       <div class="copy"><a href="${HM_URL.repo()}">깃허브 저장소</a> · <a href="${HM_URL.zip()}">전체 자료 내려받기(zip)</a></div>
     </div>`;
   document.body.append(footer);

@@ -4,7 +4,9 @@
 
 익숙한 놀이인 행맨 게임의 규칙을 컴퓨터가 이해하고 실행할 수 있는 알고리즘과 프로그램으로 바꾸는 과정을, 6단계 문제 해결 수업 모형으로 설계한 8차시 프로젝트 수업입니다. 이 연수에서는 수업 모형의 설계 의도를 살펴보고, 본시인 5~6차시(구현 단계)를 선생님들이 학생이 되어 직접 체험한 뒤, 테스트와 평가 방법을 함께 협의합니다.
 
-![대구과학고등학교 정보과학 수업에서 행맨 게임 코드를 한 줄씩 짚어 가며 설명하는 모습](https://raw.githubusercontent.com/nabilera1/hangman_lesson_model/main/assets/photo-class-hangman-1.jpg)
+![대구과학고등학교 정보과학 수업 모습](https://raw.githubusercontent.com/nabilera1/hangman_lesson_model/main/assets/photo-class-hangman-1.jpg)
+
+(대구과학고등학교 정보과학 수업 모습)
 
 ## 연수 목표
 
@@ -53,5 +55,4 @@
 ## 저작권 안내
 
 > 수업·연수 목적으로 자유롭게 사용하시면 됩니다.  
-> 김동균(nabilera1@naver.com)  
-> 블로그 : https://blog.naver.com/nabilera1/100020953719
+> 김동균(nabilera1@naver.com)

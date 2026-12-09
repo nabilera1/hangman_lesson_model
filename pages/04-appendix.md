@@ -10,5 +10,4 @@
 | [04-4. 깃허브·위키독스 연동 안내](04-4-github-wikidocs.md) | 저장소 업로드와 위키독스 연동 순서 |
 
 > 수업·연수 목적으로 자유롭게 사용하시면 됩니다.  
-> 김동균(nabilera1@naver.com)  
-> 블로그 : https://blog.naver.com/nabilera1/100020953719
+> 김동균(nabilera1@naver.com)
