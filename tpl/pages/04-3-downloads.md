@@ -15,9 +15,12 @@
 
 | 파일 | 설명 | 링크 |
 | --- | --- | --- |
+| game_행맨_0_원본.py | 원본 행맨 (교수대 그림) – 1차시 체험 | [보기]({{BLOB:source/game_행맨_0_원본.py}}) · [내려받기]({{RAW:source/game_행맨_0_원본.py}}) |
+| game_행맨_쉬운버전.py | 부록 쉬운 버전 (24줄) | [보기]({{BLOB:source/game_행맨_쉬운버전.py}}) · [내려받기]({{RAW:source/game_행맨_쉬운버전.py}}) |
 | game_행맨_1_기본.py | 5차시 기본 버전 (입력 검사 일부러 생략) | [보기]({{BLOB:source/game_행맨_1_기본.py}}) · [내려받기]({{RAW:source/game_행맨_1_기본.py}}) |
 | game_행맨_빈칸채우기.py | 5차시 보충 – 빈칸 ①~⑩ | [보기]({{BLOB:source/game_행맨_빈칸채우기.py}}) · [내려받기]({{RAW:source/game_행맨_빈칸채우기.py}}) |
 | game_행맨_2_함수.py | 6차시 함수 버전 (main 구조, 입력 검사) | [보기]({{BLOB:source/game_행맨_2_함수.py}}) · [내려받기]({{RAW:source/game_행맨_2_함수.py}}) |
+| game_행맨_단계3_딕셔너리.py | 3단계 – 딕셔너리 확장 (주제·뜻 힌트, 점수) | [보기]({{BLOB:source/game_행맨_단계3_딕셔너리.py}}) · [내려받기]({{RAW:source/game_행맨_단계3_딕셔너리.py}}) |
 | game_행맨_3_산출물예시.py | 산출물 예시 상 – 딕셔너리·2차원 리스트·중첩 반복 | [보기]({{BLOB:source/game_행맨_3_산출물예시.py}}) · [내려받기]({{RAW:source/game_행맨_3_산출물예시.py}}) |
 | game_행맨_산출물예시_중.py | 산출물 예시 중 | [보기]({{BLOB:source/game_행맨_산출물예시_중.py}}) · [내려받기]({{RAW:source/game_행맨_산출물예시_중.py}}) |
 | game_행맨_산출물예시_하.py | 산출물 예시 하 | [보기]({{BLOB:source/game_행맨_산출물예시_하.py}}) · [내려받기]({{RAW:source/game_행맨_산출물예시_하.py}}) |
