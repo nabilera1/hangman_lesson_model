@@ -24,8 +24,10 @@ def url(kind, path):
 def expand(text):
     text = re.sub(r"\{\{(BLOB|RAW|DL|COLAB|TREE):([^}]*)\}\}", lambda m: url(m.group(1), m.group(2)), text)
     text = text.replace("{{SITE}}", SITE).replace("{{REPO}}", REPO).replace("{{COPYRIGHT}}", COPYRIGHT)
-    left = re.findall(r"\{\{[^}]*\}\}", text)
+    left = re.findall(r"\{\{(?!CODE:)[^}]*\}\}", text)
     assert not left, left
+    # {{CODE:source/파일.py}} → 파일 내용을 그대로 넣는다 (단계별 전체 코드 페이지용)
+    text = re.sub(r"\{\{CODE:([^}]*)\}\}", lambda m: (기준 / m.group(1)).read_text(encoding="utf-8").rstrip(), text)
     return text
 
 

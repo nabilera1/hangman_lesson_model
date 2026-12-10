@@ -20,6 +20,7 @@
   const menu = [
     ['home', '홈', 'index.html'],
     ['training', '연수 안내', 'site/training.html'],
+    ['steps', '단계별 실습', 'site/steps.html'],
     ['lesson5', '5차시', 'site/lesson5.html'],
     ['lesson6', '6차시', 'site/lesson6.html'],
     ['lesson7', '7차시', 'site/lesson7.html'],
@@ -100,7 +101,8 @@
       div.append(foot);
     }
     // 높이 자동 맞춤
-    const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 4, 620) + 'px'; };
+    const maxH = 'full' in div.dataset ? 100000 : 620;   // data-full 이면 전체 코드를 펼쳐서 보여 준다
+    const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 4, maxH) + 'px'; };
     ta.addEventListener('input', fit);
     requestAnimationFrame(fit);
     // Tab = 공백 4칸, Ctrl+Enter = 실행
@@ -129,4 +131,9 @@
     div.HM = { textarea: ta, run, fit, setCode: (c) => { ta.value = c; fit(); } };
   };
   document.querySelectorAll('.cell').forEach(HM_makeCell);
+  // 코드 칸 높이가 정해진 뒤 주소의 #위치로 다시 이동 (예: steps.html#appendix)
+  if (location.hash) requestAnimationFrame(() => requestAnimationFrame(() => {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) t.scrollIntoView();
+  }));
 })();

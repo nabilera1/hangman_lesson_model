@@ -7,6 +7,7 @@
 - [02. 2부 본시 수업 – 5~6차시 구현 단계](pages/02-demo.md)
   - [02-1. 5차시 행맨 기본 버전 구현](pages/02-1-lesson5.md)
   - [02-2. 6차시 함수로 정리하고 딕셔너리·2차원 리스트로 확장](pages/02-2-lesson6.md)
+  - [02-3. 단계별 실습과 전체 코드](pages/02-3-steps.md)
 - [03. 3부 테스트·평가·확장](pages/03-test-assessment.md)
   - [03-1. 7차시 테스트 케이스와 자동 테스트](pages/03-1-test.md)
   - [03-2. 평가 계획과 상·중·하 산출물](pages/03-2-assessment.md)
@@ -17,3 +18,4 @@
   - [04-2. 활동지 예시 답안](pages/04-2-worksheet-answers.md)
   - [04-3. 자료 내려받기](pages/04-3-downloads.md)
   - [04-4. 깃허브·위키독스 연동 안내](pages/04-4-github-wikidocs.md)
+  - [04-5. 쉬운 버전 행맨](pages/04-5-easy.md)
