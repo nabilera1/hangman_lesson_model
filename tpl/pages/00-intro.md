@@ -52,6 +52,6 @@
 - 김동균 · 김해수남고등학교 정보교사
 - E-mail: nabilera1@naver.com
 
-## 저작권 안내
+## 저자 연락처
 
 {{COPYRIGHT}}

@@ -2,7 +2,7 @@
 import nbformat as nbf, textwrap, pathlib
 
 D = lambda s: textwrap.dedent(s).strip("\n")
-COPY = ("> 수업·연수 목적으로 자유롭게 사용하시면 됩니다.  \n> 김동균(nabilera1@naver.com)")
+COPY = ("> 김동균(nabilera1@naver.com)  \n> [teacher.wikidocs.net](https://teacher.wikidocs.net/)")
 CHECK = D('''
 # ===== 확인 도구 (먼저 실행하세요) =====
 def 확인(설명, 실제, 기대):

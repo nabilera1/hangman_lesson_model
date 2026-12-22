@@ -5,7 +5,7 @@ SRC = pathlib.Path(__file__).resolve().parent.parent / "source"
 FILES = ["game_행맨_1_기본.py", "game_행맨_2_함수.py", "game_행맨_3_산출물예시.py",
          "game_행맨_산출물예시_중.py", "game_행맨_산출물예시_하.py", "행맨_테스트.py", "행맨_심화_글자빈도.py"]
 D = lambda s: textwrap.dedent(s).strip("\n")
-COPY = ("> 수업·연수 목적으로 자유롭게 사용하시면 됩니다.  \n> 김동균(nabilera1@naver.com)")
+COPY = ("> 김동균(nabilera1@naver.com)  \n> [teacher.wikidocs.net](https://teacher.wikidocs.net/)")
 cells = []
 md = lambda t: cells.append(nbf.v4.new_markdown_cell(D(t)))
 code = lambda t: cells.append(nbf.v4.new_code_cell(D(t)))

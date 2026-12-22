@@ -12,8 +12,8 @@
 #   - print()  : 화면 출력을 모아 두었다가 결과를 판정한다
 #
 #  실행 방법: 이 파일을 게임 파일들과 같은 폴더에 두고  python 행맨_테스트.py
-#  수업·연수 목적으로 자유롭게 사용하시면 됩니다.
 #  김동균(nabilera1@naver.com)
+#  teacher.wikidocs.net
 # =====================================================================
 import builtins
 import contextlib
