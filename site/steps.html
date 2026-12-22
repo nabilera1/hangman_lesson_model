@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>단계별 실습 | 행맨으로 배우는 알고리즘과 프로그래밍</title>
 <meta name="description" content="화분 키우기 행맨 게임으로 배우는 고등학교 정보 알고리즘과 프로그래밍 – 수업 모형 연수 자료, 브라우저 코드 실행, 퀴즈">
+<meta property="og:title" content="단계별 실습 | 행맨으로 배우는 알고리즘과 프로그래밍">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nabilera1.github.io/hangman_lesson_model/assets/site-preview.jpg">
+<link rel="icon" href="../site/assets/icon.svg" type="image/svg+xml">
+<script>/* 화면이 그려지기 전에 밝은/어두운 화면을 정한다 */
+(function(){var t;try{t=localStorage.getItem('hm-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
 </head>
@@ -21,13 +27,13 @@
 <h2 id="map">단계 지도 – 무엇을 언제 배우나</h2>
 <div class="table-wrap"><table>
 <tr><th>단계</th><th>차시</th><th>새로 배우는 것</th><th>코드 줄 수</th><th>성취기준</th></tr>
-<tr><td><a href="#s0">0. 원본 분석</a></td><td>1~4</td><td>입력·처리·출력·종료 조건, 분해, 의사코드</td><td>(읽기만) 84</td><td>[12정03-01]</td></tr>
-<tr><td><a href="#s1">1. 기본 버전</a></td><td>5</td><td>리스트 인덱스, in, 문자열 이어 붙이기, while·break, 깃발 변수</td><td>45</td><td>[12정03-07]</td></tr>
-<tr><td><a href="#s2">2. 함수 버전</a></td><td>6 전반</td><td>함수(매개변수·반환값), main() 조립, 중첩 while, 입력 검사</td><td>84</td><td>[12정03-01], [12정03-07]</td></tr>
-<tr><td><a href="#s3">3. 딕셔너리</a></td><td>6 탐구 2</td><td>딕셔너리 안의 딕셔너리(주제·뜻), 점수 누적</td><td>105</td><td>[12정03-06]</td></tr>
-<tr><td><a href="#s4">4. 2차원 리스트</a></td><td>6 탐구 3 ~ 수행평가</td><td>난이도표·키보드판·기록표, 중첩 for</td><td>142</td><td>[12정03-06], [12정03-07]</td></tr>
-<tr><td><a href="#s5">5. 테스트·개선</a></td><td>7</td><td>정상·경계·예외 테스트 케이스, 자동 테스트</td><td>–</td><td>[12정03-07], [12정03-10]</td></tr>
-<tr><td><a href="#s6">6. 공유·확장</a></td><td>8</td><td>시연, 코드 리뷰, 성능 비교</td><td>–</td><td>[12정03-09], [12정03-10]</td></tr>
+<tr><td><a href="#s0">0. 원본 분석</a></td><td>1~4</td><td>입력·처리·출력·종료 조건, 분해, 의사코드</td><td>(읽기만) 84</td><td><span class="nb">[12정03-01]</span></td></tr>
+<tr><td><a href="#s1">1. 기본 버전</a></td><td>5</td><td>리스트 인덱스, in, 문자열 이어 붙이기, while·break, 깃발 변수</td><td>45</td><td><span class="nb">[12정03-07]</span></td></tr>
+<tr><td><a href="#s2">2. 함수 버전</a></td><td>6 전반</td><td>함수(매개변수·반환값), main() 조립, 중첩 while, 입력 검사</td><td>84</td><td><span class="nb">[12정03-01]</span>, <span class="nb">[12정03-07]</span></td></tr>
+<tr><td><a href="#s3">3. 딕셔너리</a></td><td>6 탐구 2</td><td>딕셔너리 안의 딕셔너리(주제·뜻), 점수 누적</td><td>105</td><td><span class="nb">[12정03-06]</span></td></tr>
+<tr><td><a href="#s4">4. 2차원 리스트</a></td><td>6 탐구 3 ~ 수행평가</td><td>난이도표·키보드판·기록표, 중첩 for</td><td>142</td><td><span class="nb">[12정03-06]</span>, <span class="nb">[12정03-07]</span></td></tr>
+<tr><td><a href="#s5">5. 테스트·개선</a></td><td>7</td><td>정상·경계·예외 테스트 케이스, 자동 테스트</td><td>–</td><td><span class="nb">[12정03-07]</span>, <span class="nb">[12정03-10]</span></td></tr>
+<tr><td><a href="#s6">6. 공유·확장</a></td><td>8</td><td>시연, 코드 리뷰, 성능 비교</td><td>–</td><td><span class="nb">[12정03-09]</span>, <span class="nb">[12정03-10]</span></td></tr>
 </table></div>
 <p>코드 줄 수는 주석과 빈 줄을 뺀 수입니다. 코드가 처음이라 어렵다면 먼저 <a href="#appendix">부록의 쉬운 버전(24줄)</a>으로 시작해도 좋습니다.</p>
 <div class="note">각 단계의 <b>할 일</b>을 마치고 <b>통과 기준</b>을 확인한 뒤 다음 단계로 넘어가세요. 전체 코드 칸은 직접 고쳐서 실행할 수 있고, [처음 코드로]를 누르면 되돌아갑니다.</div>

@@ -565,9 +565,8 @@ const MONO = "Consolas";
   s.addText("꽃이 피었어요!", { placeholder: "title" });
   s.addText("질문과 의견은 언제든 메일로 보내 주세요.", { placeholder: "body" });
   card(s, 0.7, 5.05, 8.2, 1.6, HEX.ink2);
-  T(s, [{ text: "수업·연수 목적으로 자유롭게 사용하시면 됩니다.", options: { breakLine: true } },
-        { text: "김동균(nabilera1@naver.com)", options: { breakLine: true } },
-        { text: "위키독스 : https://teacher.wikidocs.net/", options: {} }],
+  T(s, [{ text: "김동균(nabilera1@naver.com)", options: { breakLine: true } },
+        { text: "teacher.wikidocs.net", options: {} }],
     { x: 1.0, y: 5.2, w: 7.7, h: 1.3, fontSize: 14, color: "D5DED7", valign: "middle" });
 
   await pres.writeFile({ fileName: OUT });

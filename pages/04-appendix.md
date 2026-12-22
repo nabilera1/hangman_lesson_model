@@ -10,5 +10,5 @@
 | [04-4. 깃허브·위키독스 연동 안내](04-4-github-wikidocs.md) | 저장소 업로드와 위키독스 연동 순서 |
 | [04-5. 쉬운 버전 행맨](04-5-easy.md) | 처음 배우는 학생을 위한 24줄 행맨 전체 코드 |
 
-> 수업·연수 목적으로 자유롭게 사용하시면 됩니다.  
-> 김동균(nabilera1@naver.com)
+> 김동균(nabilera1@naver.com)  
+> [teacher.wikidocs.net](https://teacher.wikidocs.net/)

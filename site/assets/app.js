@@ -33,21 +33,28 @@
   const header = document.createElement('header');
   header.className = 'top';
   header.innerHTML = `<div class="wrap">
-      <a class="brand" href="${root}index.html">행맨으로 배우는 알고리즘과 프로그래밍<small>정보과 수업 모형 연수</small></a>
+      <a class="brand" href="${root}index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 21V11" stroke="#2E9E5E" stroke-width="2.6"/><g fill="#F0548C"><circle cx="16" cy="4.6" r="3.4"/><circle cx="20.4" cy="9" r="3.4"/><circle cx="16" cy="13.2" r="3.4"/><circle cx="11.6" cy="9" r="3.4"/></g><circle cx="16" cy="9" r="2.7" fill="#FFD23F"/><path d="M7 19H25V23H23.5L22.4 31H9.6L8.5 23H7Z" fill="#3F7CE3"/></svg>행맨으로 배우는 알고리즘</a>
       <button class="menu-btn" type="button" aria-expanded="false">메뉴</button>
-      <nav class="nav">${menu.map(([k, t, h]) => `<a href="${root}${h}" class="${k === page ? 'on' : ''}">${t}</a>`).join('')}</nav>
+      <nav class="nav" aria-label="주 메뉴">${menu.map(([k, t, h]) => `<a href="${root}${h}" ${k === page ? 'class="on" aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+      <button class="theme-btn" type="button" aria-label="밝은 화면과 어두운 화면 바꾸기" title="밝은 화면/어두운 화면"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
     </div>`;
   document.body.prepend(header);
   const btn = header.querySelector('.menu-btn'), nav = header.querySelector('.nav');
   btn.addEventListener('click', () => { nav.classList.toggle('open'); btn.setAttribute('aria-expanded', nav.classList.contains('open')); });
 
-  // ---- 바닥글 (저작권 안내)
+  // ---- 밝은/어두운 화면 (처음 값은 각 페이지 head의 짧은 스크립트가 정한다)
+  header.querySelector('.theme-btn').addEventListener('click', () => {
+    const el = document.documentElement;
+    el.dataset.theme = el.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('hm-theme', el.dataset.theme); } catch (_) { /* 저장이 막힌 브라우저 */ }
+  });
+
+  // ---- 바닥글 (저자 연락처)
   const footer = document.createElement('footer');
   footer.className = 'foot';
   footer.innerHTML = `<div class="wrap">
-      <div class="copy">수업·연수 목적으로 자유롭게 사용하시면 됩니다.<br>
-        김동균(nabilera1@naver.com)${page === 'home' ? '<br>\n        위키독스 : <a href="https://teacher.wikidocs.net/">https://teacher.wikidocs.net/</a>' : ''}</div>
-      <div class="copy"><a href="${HM_URL.repo()}">깃허브 저장소</a> · <a href="${HM_URL.zip()}">전체 자료 내려받기(zip)</a></div>
+      <div>김동균(nabilera1@naver.com)<br><a href="https://teacher.wikidocs.net/">teacher.wikidocs.net</a></div>
+      <div class="foot-links"><a href="${HM_URL.repo()}">깃허브 저장소</a><a href="${HM_URL.zip()}">전체 자료 내려받기(zip)</a></div>
     </div>`;
   document.body.append(footer);
 
